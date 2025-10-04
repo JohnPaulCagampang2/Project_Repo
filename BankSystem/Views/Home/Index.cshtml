@@ -1,0 +1,72 @@
+﻿<!--INDEX PAGE NI!! O AG MAIN PAGE-->
+
+@model List<BankSystem.Models.BankAccount>
+
+@{
+    ViewData["Title"] = "Bank System";
+}
+<h1>Bank System</h1>
+
+<!-- ✅ Add New Account -->
+
+<form method="post" asp-action="Add">
+    <!-- ✅ Preview of AccountNo -->
+    <input type="text" value="@ViewBag.NextAccountNo" readonly class="form-control" />
+
+    <input type="text" name="name" placeholder="Name" required />
+    <input type="number" step="0.01" name="balance" placeholder="Balance" required />
+
+    <select name="accountType" required>
+        <option value="">-- Select Account Type --</option>
+        <option value="Savings">Savings</option>
+        <option value="Checking">Checking</option>
+        <option value="Business">Business</option>
+        <option value="Student">Student</option>
+    </select>
+
+    <select name="status" required>
+        <option value="">-- Select Status --</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+        <option value="Closed">Closed</option>
+        <option value="Suspended">Suspended</option>
+    </select>
+
+    <button type="submit">Add</button>
+</form>
+
+
+<!-- ✅ Table of Accounts -->
+<table class="table table-bordered table-striped" style="margin-top: 10px; width:100%">
+    <thead class="table-dark">
+        <tr>
+            <th>Account No</th>
+            <th>Name</th>
+            <th>Balance</th>
+            <th>Account Type</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var account in Model)
+        {
+            <tr>
+                <td>@account.AccountNo</td>
+                <td>@account.Name</td>
+                <td>@account.Balance</td>
+                <td>@account.AccountType</td>
+                <td>@account.Status</td>
+                <td>
+                    <!-- ✅ Edit Button -->
+                    <a asp-action="Edit" asp-route-id="@account.AccountNo" class="btn btn-warning btn-sm">Edit</a>
+
+                    <!-- ✅ Delete Button -->        
+                    <a asp-action="Delete" asp-route-id="@account.AccountNo" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+    

@@ -1,0 +1,43 @@
+﻿<!--EDIT PAGE NI!!-->
+
+
+@model BankSystem.Models.BankAccount
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+
+@{
+    ViewData["Title"] = "Edit Account";
+}
+<h1>Edit Account</h1>
+
+<form method="post" asp-action="Edit">
+    <input type="hidden" name="AccountNo" value="@Model.AccountNo" />
+
+    <div>
+        <label>Name</label>
+        <input type="text" name="Name" value="@Model.Name" required />
+    </div>
+
+    <div>
+        <label>Balance</label>
+        <input type="number" step="0.01" name="Balance" value="@Model.Balance" required />
+        <div>
+            <label>Account Type</label>
+            <select asp-for="AccountType"
+                    asp-items="@(new SelectList(new[] { "Savings", "Checking", "Business", "Student" }, Model.AccountType))"
+                    class="form-control">
+            </select>
+        </div>
+
+        <div>
+            <label>Status</label>
+            <select asp-for="Status"
+                    asp-items="@(new SelectList(new[] { "Active", "Inactive", "Closed", "Suspended" }, Model.Status))"
+                    class="form-control">
+            </select>
+        </div>
+
+
+    <button type="submit">Save</button>
+    <a asp-action="Index">Cancel</a>
+</form>
